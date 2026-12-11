@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MELT: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images</title>
+<meta name="description" content="MELT unifies light, mechanics, and heat to simulate physically grounded melting, heating, and deformation directly from real images.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MELT: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images">
+<meta property="og:description" content="MELT unifies light, mechanics, and heat to simulate physically grounded melting, heating, and deformation directly from real images.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317202b'/%3E%3Cpath d='M16 6C16 6 9 14 9 19.5a7 7 0 0 0 14 0C23 14 16 6 16 6z' fill='%23c2410c'/%3E%3C/svg%3E">
+<link rel="preload" href="static/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/css/melt.css?v=20261211-gallery-top">
+<script defer src="static/js/melt.js?v=20261212-continuous-swipe"></script>
+</head>
+<body id="top">
+
+<nav class="sidenav" aria-label="Page sections">
+  <a href="#showcases">Simulation Gallery</a>
+  <a href="#abstract">Abstract</a>
+  <a href="#lighting">Lighting &amp; Materials</a>
+  <a href="#inverse">Inverse Physics</a>
+  <a href="#comparison">Comparison</a>
+  <a href="#method">Method</a>
+  <a href="#bibtex">BibTeX</a>
+</nav>
+
+<header class="hero">
+  <div class="wrap narrow">
+    <p class="venue">3DV 2027</p>
+    <h1><span class="brand">MELT</span>: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images</h1>
+
+    <p class="authors">
+      <span><a href="https://qianfanshen.github.io/">Qianfan Shen</a><sup>1</sup></span>
+      <span><a href="https://chih-hao-lin.github.io/">Chih-hao Lin</a><sup>1</sup></span>
+      <span><a href="https://shenlong.web.illinois.edu/">Shenlong Wang</a><sup>1</sup></span>
+    </p>
+    <p class="affils">
+      <img src="assets/illinois-block-i.svg" alt="" width="18" height="26">
+      <span><sup>1</sup>University of Illinois Urbana-Champaign</span>
+    </p>
+
+    <!-- TODO(links): fill in the hrefs -->
+    <nav class="links" aria-label="Paper resources">
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>Paper</span>
+      </a>
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+        <span>Supplementary</span>
+      </a>
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>Code</span>
+      </a>
+      <a class="btn" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        <span>Data</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="wrap gallery teaser-gallery" id="showcases" aria-labelledby="gallery-title" aria-roledescription="carousel">
+  <p class="lead tldr"><strong>MELT</strong> unifies light, mechanics, and heat to simulate physically grounded melting, freezing, and deformation directly from and over real images.</p>
+  <div class="gallery-heading">
+    <h2 id="gallery-title">Simulation Gallery</h2>
+    <div class="gallery-controls">
+      <button type="button" class="gallery-auto on" aria-pressed="true" title="Toggle auto-advance">Auto</button>
+      <span class="gallery-count" aria-hidden="true"></span>
+      <button type="button" class="gallery-arrow prev" aria-label="Previous scene" aria-controls="scene-list"></button>
+      <button type="button" class="gallery-arrow next" aria-label="Next scene" aria-controls="scene-list"></button>
+    </div>
+  </div>
+  <div id="scene-list" tabindex="0" role="group" aria-label="Simulation scenes"></div>
+  <div class="gallery-index" role="group" aria-label="Choose a simulation"></div>
+  <p class="gallery-hint">Hover to hold · Drag across swipe scenes to compare · Click thumbnails or press <kbd>←</kbd> <kbd>→</kbd> to switch.</p>
+  <span class="gallery-status" role="status"></span>
+</section>
+
+<section class="band" id="abstract">
+  <div class="wrap narrow">
+    <h2>Abstract</h2>
+    <p class="abstract">
+      We present a unified framework for reconstructing and simulating thermo-mechanical-radiative phenomena from real-world
+      images and videos, such as ice cream melting under sunlight. Prior works either rely on synthetic assets or fail to capture
+      coupled heat transfer and phase-change dynamics. Our method addresses these challenges through two key innovations:
+      (1) integrating thermo-mechanical-radiative interactions into the Material Point Method (MPM) for joint physical-visual
+      simulation, and (2) reconstructing and inverting thermal and mechanical attributes (e.g., temperature, viscosity) directly
+      from visual observations. This framework enables realistic, controllable, and physically grounded simulations of thermal
+      processes. Experiments across synthetic and real-world data show superior visual fidelity and physical realism over existing
+      approaches.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== Environment lighting ===================== -->
+<section id="lighting">
+  <div class="wrap">
+    <h2>Environment Lighting, Heat Sources, and Materials</h2>
+    <article class="showcase env" id="env">
+      <div class="sc-text">
+        <h3>Heating by environment light</h3>
+        <p>The same environment map drives both the rendering and the radiative heating in the solver.
+          Rotating it moves the sun around the object, so a different side warms up and melts first.</p>
+        <div class="tabs" role="group" aria-label="Environment rotation"></div>
+        <div class="compass-row">
+          <svg class="env-compass" viewBox="-60 -60 120 120" role="img" aria-label="Top view of light and camera directions">
+            <circle r="46" class="ring"/>
+            <g id="env-compass-cam"><path d="M0,-43 l-7,-12 h14 z" class="cam"/></g>
+            <rect x="-9" y="-9" width="18" height="18" rx="4" class="obj"/>
+            <g id="env-compass-sun">
+              <line x1="0" y1="-40" x2="0" y2="-16" class="ray"/>
+              <path d="M0,-12 l-5,-8 h10 z" class="rayhead"/>
+              <circle cx="0" cy="-46" r="7" class="sun"/>
+            </g>
+          </svg>
+          <ul class="legend">
+            <li><span class="dot sun"></span>dominant light</li>
+            <li><span class="dot cam"></span>camera</li>
+            <li id="env-readout"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="sc-media">
+        <div id="env-pano" class="pano" role="img" aria-label="Environment map with the dominant light and camera directions">
+          <svg viewBox="0 0 1000 300" preserveAspectRatio="none">
+            <g id="env-pano-sun"><circle r="16" class="sunring"/><path d="M-26,0 H26 M0,-26 V26" class="suncross"/></g>
+            <g id="env-pano-cam"><circle r="9" class="camring"/></g>
+          </svg>
+          <span class="pano-label">environment map</span>
+        </div>
+        <div class="vrow two"></div>
+      </div>
+    </article>
+    <article class="study" id="sources">
+      <h3>Different heat sources</h3>
+      <div class="study-grid"></div>
+    </article>
+    <article class="study" id="materials">
+      <h3>Different materials</h3>
+      <div class="study-grid"></div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== Real world ===================== -->
+<section class="band inverse" id="inverse">
+  <div class="wrap">
+    <h2>Real-World Scenes: Inverse Physics</h2>
+    <p class="section-intro">From a video of a kitty-shaped ice cream melting on a plate, MELT fits the heat exchange process. With the room and plate 10 °C warmer, the ice cream starts melting sooner.</p>
+    <dl class="inverse-facts">
+      <div class="fact-card"><dt>Initial temperature (inverted)</dt><dd>−5.5 °C</dd></div>
+      <div class="fact-card"><dt>Initial temperature (measured)</dt><dd>−3.9 °C</dd></div>
+      <div class="fact-card"><dt>Prediction accuracy (mIoU)</dt><dd>0.730</dd></div>
+    </dl>
+    <div class="inverse-videos"></div>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <h2>Real-World Scenes: Comparison with Video Models</h2>
+    <p class="section-intro">
+      Video generation models receive the first frame and a text prompt. MELT uses the reconstructed scene and our own simulator.
+    </p>
+    <div id="compare">
+      <div class="tabs center" role="group" aria-label="Scene"></div>
+      <div class="grid"></div>
+      <p class="prompt"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="method">
+  <div class="wrap narrow">
+    <h2>Method</h2>
+    <div class="figure-card padded">
+      <img class="figure" src="assets/method.jpg" alt="MELT pipeline: reconstruction, coupled thermal and mechanical simulation, rendering, and inverse optimisation.">
+    </div>
+    <p class="prose">
+      Our simulation framework unifies light, heat, and mechanics. It begins by reconstructing geometry and physical parameters
+      from multi-view images, then simulates coupled thermal and mechanical dynamics (radiation, convection, and conduction) and
+      renders the evolving state under estimated lighting. The rendered video is compared with the observed sequence, and the
+      resulting loss is used to update the intrinsic and physical parameters.
+    </p>
+  </div>
+</section>
+
+<section class="wrap narrow" id="bibtex">
+  <h2>BibTeX</h2>
+  <!-- TODO(bibtex): replace author list / pages -->
+  <div class="bibtex-wrap">
+    <button type="button" class="copy-btn" id="copy-bibtex" aria-label="Copy BibTeX citation">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      <span>Copy</span>
+    </button>
+    <pre class="bibtex"><code>@inproceedings{melt2027,
+  title     = {MELT: Unifying Light, Mechanics, and Heat for Realistic Visual Simulation from and over Images},
+  author    = {Qianfan Shen and Chih-hao Lin and Shenlong Wang},
+  booktitle = {International Conference on 3D Vision (3DV)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="lightbox-backdrop" data-close="1"></div>
+  <div class="lightbox-panel">
+    <div class="lightbox-head">
+      <h3 id="lightbox-title">Detail preview</h3>
+      <div class="lightbox-actions">
+        <a id="lightbox-direct" class="lightbox-link" href="#" target="_blank" rel="noopener">Open MP4</a>
+        <button type="button" class="lightbox-close" data-close="1" aria-label="Close preview">&times;</button>
+      </div>
+    </div>
+    <video id="lightbox-video" controls playsinline loop muted></video>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap narrow footer-inner">
+    <p>Project page for MELT.</p>
+    <a class="back-top" href="#top">Back to top &uarr;</a>
+  </div>
+</footer>
+</body>
+</html>
