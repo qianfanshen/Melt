@@ -98,6 +98,8 @@ a { color: var(--accent); }
 }
 .btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .btn:hover { background: var(--accent); }
+.btn-disabled { background: var(--ink-3); cursor: default; opacity: .78; }
+.btn-disabled:hover { background: var(--ink-3); }
 
 /* ---------- figures & prose ---------- */
 .figure-card {
