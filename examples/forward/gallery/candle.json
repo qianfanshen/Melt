@@ -1,0 +1,98 @@
+{
+  "mpm_settings": {
+    "n_grid": 72,
+    "grid_lim": 0.225,
+    "device": "cuda:0",
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "viscos_coeff": 0.007,
+    "convec_coeff": 14,
+    "viscos_temp_k": 0.08,
+    "viscos_temp_ref": 285.0,
+    "viscos_max_scale": 2.0,
+    "fluid_density_corr": 50.0
+  },
+  "objects": [
+    {
+      "name": "candle",
+      "type": "from_file",
+      "path_pos": "data/candle/positions.npy",
+      "path_vol": "data/candle/volumes.npy",
+      "material": {
+        "E": 180000,
+        "nu": 0.3,
+        "material_type": "jelly",
+        "density": 800.0,
+        "theta": 253.0,
+        "thermal_conductivity": 0.22,
+        "specific_heat": 1.0,
+        "latent_heat": 0.0006
+      }
+    }
+  ],
+  "boundary_conditions": {
+    "particles_beta": 20.0,
+    "radiation_extra": [
+      {
+        "label": "flame",
+        "pos": [
+          0.13200001430511477,
+          0.11000001430511475,
+          0.17756249701976778
+        ],
+        "theta_value": 1400.0,
+        "eps_rad": 0.00097,
+        "start_time": 0.0,
+        "end_time": 5.12
+      }
+    ],
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 241.0
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point": [
+          0.11000001430511475,
+          0.11000001430511475,
+          0.024999997019767767
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "surface_type": "fric",
+        "friction": 0.5,
+        "start_time": 0.0
+      }
+    ],
+    "particles_alpha": 0.25,
+    "settle_damping": {
+      "rate": 80.0,
+      "end_time": 0.4
+    },
+    "adhesion_cylinder": {
+      "center": [
+        0.11,
+        0.11
+      ],
+      "radius": 0.048,
+      "band": 0.016,
+      "inner": 0.0005,
+      "accel": 85,
+      "z_min": 0.027999997019767766,
+      "z_max": 0.16156249701976777,
+      "z_corner": 0.056562497019767774
+    }
+  },
+  "simulation": {
+    "substep_dt": 0.004,
+    "substep_dyn_dt": 0.00012,
+    "sub_frame": 2049
+  }
+}

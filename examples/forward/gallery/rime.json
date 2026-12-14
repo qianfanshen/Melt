@@ -1,0 +1,11 @@
+{
+  "collector": "data/rime/collector.npz",
+  "inflow": "data/rime/inflow.npz",
+  "inlet_temperature": 270.15,
+  "freezing_temperature": 273.15,
+  "surface_temperature": 260.15,
+  "contact_coefficient": 5200.0,
+  "retention_seconds": 12.0,
+  "thermal_dt": 0.03,
+  "steps_per_frame": 2
+}

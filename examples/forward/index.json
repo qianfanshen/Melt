@@ -1,0 +1,98 @@
+{
+  "coffee": {
+    "config": "gallery/coffee.json",
+    "particles": 1133109,
+    "grid": 256,
+    "frames": 1000
+  },
+  "chocolate_bar": {
+    "config": "gallery/chocolate_bar.json",
+    "particles": 67594,
+    "grid": 256,
+    "frames": 2250
+  },
+  "candle": {
+    "config": "gallery/candle.json",
+    "particles": 252717,
+    "grid": 72,
+    "frames": 2049
+  },
+  "ice_castle": {
+    "config": "gallery/ice_castle.json",
+    "particles": 494078,
+    "grid": 216,
+    "frames": 12000
+  },
+  "butter": {
+    "config": "gallery/butter.json",
+    "particles": 36568,
+    "grid": 172,
+    "frames": 1725
+  },
+  "chocolate_shell": {
+    "config": "gallery/chocolate_shell.json",
+    "particles": 54971,
+    "grid": 154,
+    "frames": 1550
+  },
+  "hot_ground": {
+    "config": "heating/hot_ground.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "lamp": {
+    "config": "heating/lamp.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "convection": {
+    "config": "heating/convection.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "bunny_ice": {
+    "config": "materials/bunny_ice.json",
+    "particles": 154478,
+    "grid": 144,
+    "frames": 250
+  },
+  "bunny_ice_cream": {
+    "config": "materials/bunny_ice_cream.json",
+    "particles": 154478,
+    "grid": 256,
+    "frames": 250
+  },
+  "bunny_chocolate": {
+    "config": "materials/bunny_chocolate.json",
+    "particles": 154479,
+    "grid": 256,
+    "frames": 250
+  },
+  "envmap_000": {
+    "config": "lighting/envmap_000.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "envmap_060": {
+    "config": "lighting/envmap_060.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "envmap_150": {
+    "config": "lighting/envmap_150.json",
+    "particles": 113841,
+    "grid": 256,
+    "frames": 250
+  },
+  "rime": {
+    "config": "gallery/rime.json",
+    "particles": 205000,
+    "grid": 96,
+    "frames": 481
+  }
+}

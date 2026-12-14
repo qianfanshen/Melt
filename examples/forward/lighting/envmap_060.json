@@ -1,0 +1,131 @@
+{
+  "mpm_settings": {
+    "n_grid": 256,
+    "grid_lim": 1.0,
+    "device": "cuda:0",
+    "gravity": [
+      0.0,
+      0.0,
+      -2.0
+    ],
+    "viscos_coeff": 2.0,
+    "convec_coeff": 0.0
+  },
+  "objects": [
+    {
+      "name": "spot",
+      "type": "from_file",
+      "path_pos": "data/spot/positions.npy",
+      "path_vol": "data/spot/volumes.npy",
+      "material": {
+        "E": 100000.0,
+        "nu": 0.4,
+        "material_type": "jelly",
+        "friction_angle": 35,
+        "density": 900.0,
+        "theta": 250.0,
+        "thermal_conductivity": 10.0,
+        "specific_heat": 1.0,
+        "latent_heat": 0.0
+      }
+    }
+  ],
+  "boundary_conditions": {
+    "particles_beta": 1.0,
+    "particles_alpha": 0.4,
+    "envmap_radiation": {
+      "enabled": true,
+      "envmap_path": "data/spot/secluded_beach_4k.hdr",
+      "K": 32,
+      "theta_value": 500.0,
+      "eps_rad": 30.0,
+      "phi_offset_deg": 60.0,
+      "start_time": 0.0,
+      "end_time": 0.0
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point_offset": [
+          0.5,
+          0.5,
+          0.01
+        ],
+        "use_bottom_z": true,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "surface_type": "fric",
+        "friction": 0.1,
+        "start_time": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.99,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.0,
+          0.99,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.0,
+          0.01,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      }
+    ]
+  },
+  "simulation": {
+    "substep_dt": 0.002,
+    "substep_dyn_dt": 2e-05,
+    "sub_frame": 250
+  }
+}

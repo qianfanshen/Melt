@@ -1,0 +1,212 @@
+{
+  "mpm_settings": {
+    "n_grid": 256,
+    "grid_lim": 1.0,
+    "device": "cuda:0",
+    "gravity": [
+      0.0,
+      0.0,
+      -1.0
+    ],
+    "viscos_coeff": 1.0,
+    "convec_coeff": 60.0,
+    "viscos_temp_k": 0.08,
+    "viscos_temp_ref": 285.0,
+    "viscos_max_scale": 3.0,
+    "fluid_density_corr": 50.0
+  },
+  "objects": [
+    {
+      "name": "chocolate",
+      "type": "from_file",
+      "path_pos": "data/chocolate_bar/positions.npy",
+      "path_vol": "data/chocolate_bar/volumes.npy",
+      "material": {
+        "E": 3000.0,
+        "nu": 0.2,
+        "material_type": "snow",
+        "friction_angle": 35,
+        "density": 800.0,
+        "theta": 262.0,
+        "thermal_conductivity": 0.8,
+        "specific_heat": 1.0,
+        "latent_heat": 0.0015
+      }
+    }
+  ],
+  "boundary_conditions": {
+    "particles_beta": 20.0,
+    "sdf_collider": {
+      "enabled": true,
+      "geo_path": "data/chocolate_bar/collider",
+      "surface_type": "fric",
+      "friction": 0.5,
+      "thickness_scale": 3.0,
+      "enable_thermal": true,
+      "temperature": 270,
+      "friction_fluid": 0.05,
+      "thermal_contact_tight": 1,
+      "drag_fluid": 14
+    },
+    "bottom_temperature": {
+      "enabled": true,
+      "theta_value": 250.0,
+      "bottom_coeff": 200.0,
+      "offset_grid": 0,
+      "start_time": 0.0,
+      "bottom_world_z": 0.05
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point": [
+          0.5,
+          0.5,
+          0.05
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "surface_type": "fric",
+        "friction": 0.5,
+        "start_time": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.01,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.99,
+          0.0,
+          0.0
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.0,
+          0.99,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      },
+      {
+        "type": "surface",
+        "point": [
+          0.0,
+          0.01,
+          0.0
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0
+      }
+    ],
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 266
+    },
+    "sun_radiation": {
+      "enabled": true,
+      "theta_value": 600.0,
+      "eps_rad": 1.5,
+      "elevation_deg": 62.0,
+      "azimuth_deg": 200.0,
+      "sky_fraction": 0.0,
+      "n_sky": 0,
+      "scene_shadow": true,
+      "start_time": 0.0,
+      "absorb_snow": 1.0,
+      "absorb_snow_wet": 1.0,
+      "absorb_fluid": 1.0,
+      "extinction_cells": 1.5,
+      "conv_coeff": 0.0,
+      "keyframes": [
+        {
+          "time": 0,
+          "strength": 0
+        },
+        {
+          "time": 0.15,
+          "strength": 0
+        },
+        {
+          "time": 0.4,
+          "strength": 1
+        },
+        {
+          "time": 5.6,
+          "strength": 1
+        },
+        {
+          "time": 6.0,
+          "strength": 0
+        },
+        {
+          "time": 9.0,
+          "strength": 0
+        }
+      ]
+    }
+  },
+  "simulation": {
+    "substep_dt": 0.004,
+    "substep_dyn_dt": 0.0001,
+    "sub_frame": 2250
+  },
+  "snow": {
+    "theta_c": 0.06,
+    "theta_s": 0.02,
+    "hardening": 3.0,
+    "wet_soften": 0.05,
+    "melt_shrink": 1.0
+  },
+  "climate_schedule": {
+    "keyframes": [
+      {
+        "time": 0.0,
+        "T_mesh": 270,
+        "T_air": 266,
+        "T_bottom": 250.0
+      },
+      {
+        "time": 9.0,
+        "T_mesh": 270,
+        "T_air": 266,
+        "T_bottom": 250.0
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "objects": [
+    {
+      "type": "from_file",
+      "name": "castle",
+      "path_pos": "data/ice_castle/positions.npy",
+      "path_vol": "data/ice_castle/volumes.npy",
+      "material": {
+        "E": 240000,
+        "nu": 0.28,
+        "material_type": "jelly",
+        "density": 950,
+        "theta": 263.0,
+        "melt_temperature": 273,
+        "thermal_conductivity": 0.43,
+        "specific_heat": 1.0,
+        "latent_heat": 0.00065
+      }
+    }
+  ],
+  "mpm_settings": {
+    "n_grid": 216,
+    "grid_lim": 0.48,
+    "device": "cuda:0",
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "viscos_coeff": 0.002,
+    "convec_coeff": 48.0,
+    "fluid_density_corr": 70.0
+  },
+  "boundary_conditions": {
+    "particles_beta": 20.0,
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 305
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point": [
+          0.24,
+          0.24,
+          0.052
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "surface_type": "fric",
+        "friction": 0.065,
+        "start_time": 0
+      }
+    ],
+    "bottom_temperature": {
+      "enabled": true,
+      "theta_value": 271.0,
+      "bottom_world_z": 0.052,
+      "offset_grid": 2,
+      "bottom_coeff": 42,
+      "start_time": 0
+    },
+    "rigid_ice": {
+      "spacing": 0.0019,
+      "floor": 0.052,
+      "passive_temperature_range": [
+        263.0,
+        305.0
+      ]
+    }
+  },
+  "simulation": {
+    "substep_dt": 0.0036,
+    "substep_dyn_dt": 6e-05,
+    "sub_frame": 12000,
+    "stop_liquid_fraction": 1.0,
+    "liquid_hold_frames": 120
+  },
+  "climate_schedule": {
+    "keyframes": [
+      {
+        "time": 0.0,
+        "T_bottom": 271.0
+      },
+      {
+        "time": 0.9,
+        "T_bottom": 271.0
+      },
+      {
+        "time": 2.4,
+        "T_bottom": 282.0
+      },
+      {
+        "time": 4.6,
+        "T_bottom": 293.0
+      },
+      {
+        "time": 30.0,
+        "T_bottom": 293.0
+      }
+    ]
+  }
+}

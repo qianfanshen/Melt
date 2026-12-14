@@ -1,0 +1,176 @@
+{
+  "_comment": "Kitty-shaped ice cream melting on a paper plate (paper Tab. 2 / Fig. 6). Units: normalized simulation units, temperatures in K. One observed frame = simulation.substep_dt.",
+  "mpm_settings": {
+    "n_grid": 256,
+    "grid_lim": 1.0,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.8
+    ],
+    "viscos_coeff": 0.5,
+    "convec_coeff": 150.0,
+    "grid_damping": 0.9
+  },
+  "objects": [
+    {
+      "name": "ice",
+      "type": "from_file",
+      "is_rigid": true,
+      "material": {
+        "E": 100000.0,
+        "nu": 0.4,
+        "material_type": "jelly",
+        "friction_angle": 35,
+        "density": 900.0,
+        "theta": 260.0,
+        "thermal_conductivity": 2.0,
+        "specific_heat": 1.0,
+        "latent_heat": 0.001
+      },
+      "path_pos": "data/particles_pos.npy",
+      "path_vol": "data/particles_vol.npy"
+    }
+  ],
+  "boundary_conditions": {
+    "particles_beta": 10.0,
+    "particles_alpha": 0.15,
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 300.0
+    },
+    "bottom_temperature": {
+      "enabled": true,
+      "theta_value": 300.0,
+      "bottom_coeff": 800.0,
+      "offset_grid": 4,
+      "start_time": 0.0
+    },
+    "colliders": [
+      {
+        "type": "dish",
+        "center": [
+          0.5163,
+          0.4929,
+          0.43
+        ],
+        "coeffs": [
+          0.0004,
+          -0.0038,
+          0.0521,
+          0.0674,
+          0.028
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "surface_type": "fric",
+        "friction": 0.2,
+        "friction_fluid": 0.0
+      },
+      {
+        "type": "pan",
+        "point_offset": [
+          0.4955,
+          0.5019,
+          0.43
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "radius": 0.175,
+        "surface_type": "fric",
+        "friction": 0.2,
+        "use_bottom_z": false
+      }
+    ]
+  },
+  "simulation": {
+    "substep_dt": 0.08,
+    "substep_dyn_dt": 0.0001,
+    "sub_frame": 20
+  },
+  "latent_over_c": 159.0,
+  "inverse": {
+    "camera": "data/camera.json",
+    "masks": "data/masks",
+    "mask_glob": "*_mask_00.png",
+    "frame_stride": 2,
+    "train_frames": 15,
+    "test_frames": 5,
+    "occ_iso": 0.35,
+    "params": [
+      {
+        "name": "theta",
+        "scale": "lin",
+        "lo": 250.0,
+        "hi": 273.0,
+        "init": 265.0
+      },
+      {
+        "name": "bottom_coeff",
+        "scale": "log",
+        "lo": 1.0,
+        "hi": 3000.0,
+        "init": 27.25918413047457,
+        "cma_std_scale": 0.35
+      },
+      {
+        "name": "convec_coeff",
+        "scale": "log",
+        "lo": 5.0,
+        "hi": 3000.0,
+        "init": 36.33000122683518,
+        "cma_std_scale": 0.35
+      },
+      {
+        "name": "viscos_coeff",
+        "scale": "log",
+        "lo": 0.01,
+        "hi": 3.0,
+        "init": 0.03615093508632047,
+        "cma_std_scale": 0.35
+      },
+      {
+        "name": "gravity_x",
+        "scale": "lin",
+        "lo": -2.5,
+        "hi": 2.5,
+        "init": -1.5967027885043317,
+        "cma_std_scale": 0.1
+      },
+      {
+        "name": "gravity_y",
+        "scale": "lin",
+        "lo": -2.5,
+        "hi": 2.5,
+        "init": 1.000315927474623,
+        "cma_std_scale": 0.1
+      },
+      {
+        "name": "friction_fluid",
+        "scale": "log",
+        "lo": 0.002,
+        "hi": 0.3,
+        "init": 0.008946350940851422,
+        "cma_std_scale": 0.35
+      },
+      {
+        "name": "film_h",
+        "scale": "lin",
+        "lo": 0.5,
+        "hi": 4.0,
+        "init": 1.1842788076810717
+      }
+    ],
+    "cma": {
+      "popsize": 8,
+      "maxiter": 20,
+      "seed": 42
+    }
+  }
+}

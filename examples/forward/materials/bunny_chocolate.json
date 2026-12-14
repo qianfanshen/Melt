@@ -1,0 +1,87 @@
+{
+  "mpm_settings": {
+    "n_grid": 256,
+    "grid_lim": 1.0,
+    "device": "cuda:0",
+    "gravity": [
+      0.0,
+      0.0,
+      -4.0
+    ],
+    "viscos_coeff": 3.0,
+    "convec_coeff": 300.0
+  },
+  "objects": [
+    {
+      "type": "from_file",
+      "path_pos": "data/bunny_chocolate/positions.npy",
+      "path_vol": "data/bunny_chocolate/volumes.npy",
+      "material": {
+        "E": 1000000.0,
+        "nu": 0.4,
+        "material_type": "fluid",
+        "friction_angle": 35,
+        "density": 900.0,
+        "theta": 300.0,
+        "thermal_conductivity": 50.0,
+        "specific_heat": 1.0,
+        "latent_heat": 0.001
+      }
+    }
+  ],
+  "boundary_conditions": {
+    "particles_beta": 20.0,
+    "bottom_temperature": {
+      "enabled": true,
+      "theta_value": 250.0,
+      "bottom_coeff": 200.0,
+      "offset_grid": 4,
+      "start_time": 0.0
+    },
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 260.0
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point_offset": [
+          0.5,
+          0.5,
+          0.005
+        ],
+        "use_bottom_z": true,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "surface_type": "fric",
+        "friction": 0.1,
+        "start_time": 0.0
+      },
+      {
+        "type": "pan",
+        "point_offset": [
+          0.5,
+          0.5,
+          0.005
+        ],
+        "use_bottom_z": true,
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "surface_type": "slip",
+        "friction": 0.0,
+        "radius": 0.23
+      }
+    ]
+  },
+  "simulation": {
+    "substep_dt": 0.002,
+    "substep_dyn_dt": 2e-05,
+    "sub_frame": 250
+  }
+}

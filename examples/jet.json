@@ -1,0 +1,36 @@
+{
+  "mpm_settings": {"n_grid": 16, "grid_lim": 1.0, "device": "cpu"},
+  "simulation": {"sub_frame": 6, "substep_dt": 0.001, "substep_dyn_dt": 0.0005},
+  "objects": [
+    {
+      "type": "particles",
+      "positions": [
+        [0.44, 0.44, 0.35], [0.44, 0.48, 0.35], [0.48, 0.44, 0.35], [0.48, 0.48, 0.35],
+        [0.44, 0.44, 0.39], [0.44, 0.48, 0.39], [0.48, 0.44, 0.39], [0.48, 0.48, 0.39]
+      ],
+      "volumes": 0.000064,
+      "material": {
+        "material_type": "snow", "E": 3000, "nu": 0.2, "density": 800,
+        "theta": 272.5, "melt_temperature": 273.15, "latent_heat": 0.02,
+        "specific_heat": 1.0, "thermal_conductivity": 3.0
+      }
+    }
+  ],
+  "boundary_conditions": {
+    "particles_alpha": 0.04,
+    "bottom_temperature": {"enabled": true, "theta_value": 350, "offset_grid": 2}
+  },
+  "emitter": {
+    "enabled": true, "type": "circle", "center": [0.46, 0.46, 0.65],
+    "particles_per_step": 8, "emit_interval": 2, "seed": 7,
+    "material": {
+      "material_type": "fluid", "E": 3000, "nu": 0.2, "density": 1000,
+      "theta": 330, "melt_temperature": 275, "latent_heat": 0.02,
+      "specific_heat": 1.0, "thermal_conductivity": 3.0
+    }
+  },
+  "gas": {
+    "enabled": true, "T_air": 270, "T_evap": 280, "evap_coeff": 10,
+    "energy_per_parcel": 0.000001, "max_spawn_per_frame": 12
+  }
+}
