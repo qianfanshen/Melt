@@ -8,7 +8,7 @@ Qianfan Shen, Chih-Hao Lin, Shenlong Wang<br>
 University of Illinois Urbana-Champaign
 
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](assets/MELT.pdf)
-![arXiv](https://img.shields.io/badge/arXiv-Coming%20Soon-b31b1b.svg?logo=arxiv&logoColor=white)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.24867-b31b1b.svg?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.24867)
 [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://qianfanshen.github.io/Melt/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E.svg?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/qianfanshen/Melt)
 [![Citation](https://img.shields.io/badge/Citation-BibTeX-green.svg)](#citation)
