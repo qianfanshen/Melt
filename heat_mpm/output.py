@@ -21,6 +21,8 @@ def save_frame(sim, directory, *, surface_only=False):
         folder.mkdir(parents=True, exist_ok=True)
         return folder / filename
 
+    if sim.water is not None:
+        np.savez(path("moist_air", f"{i:04d}.npz"), **sim.water.snapshot())
     if sim.vapor is not None:
         sim.vapor.save(str(root / "gas"), i)
     if i == 0 and hasattr(solver, "envmap_samples"):

@@ -3,7 +3,8 @@
     "config": "gallery/coffee.json",
     "particles": 1133109,
     "grid": 256,
-    "frames": 1000
+    "frames": 1000,
+    "legacy": "legacy/coffee.json"
   },
   "chocolate_bar": {
     "config": "gallery/chocolate_bar.json",
@@ -27,7 +28,8 @@
     "config": "gallery/butter.json",
     "particles": 36568,
     "grid": 172,
-    "frames": 1725
+    "frames": 1725,
+    "legacy": "legacy/butter.json"
   },
   "chocolate_shell": {
     "config": "gallery/chocolate_shell.json",

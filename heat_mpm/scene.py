@@ -78,6 +78,39 @@ def load_config(source):
         validate_material(emitter.get("material", {}))
         if "rigid_ice" in source.get("boundary_conditions", {}):
             raise ValueError("Rigid ice requires a fixed particle lattice")
+    if "moist_air" in source:
+        from .moist_air import AirConfig
+
+        air = AirConfig(**source["moist_air"])
+        if settings.get("sparse_heat"):
+            raise ValueError("moist_air requires the conservative temperature transfer")
+        if source.get("latent_over_c") is not None:
+            raise ValueError("Use moist_air.fusion_heat in J/kg instead of latent_over_c")
+        for key in ("gas", "evaporation", "infiltration"):
+            if source.get(key, {}).get("enabled"):
+                raise ValueError(f"moist_air replaces {key}. Disable the legacy block")
+        bc = source.get("boundary_conditions", {})
+        if bc.get("air_temperature", {}).get("augmpm_dirichlet") or bc.get("sun_radiation", {}).get(
+            "conv_coeff", 0
+        ):
+            raise ValueError("Disable prescribed surface air heating to avoid double counting")
+        if "rigid_ice" in bc or "tempered_shell" in bc:
+            raise ValueError("moist_air does not support projected solid constraints")
+        sources = list(source["objects"])
+        if emitter.get("enabled"):
+            sources.append(emitter)
+        for obj in sources:
+            mat = obj["material"]
+            if obj.get("is_rigid") or mat.get("material_type", "jelly") not in {
+                "jelly",
+                "snow",
+                "fluid",
+            }:
+                raise ValueError("moist_air supports deformable ice, snow and liquid")
+            if mat.get("melt_temperature", 273.15) < 273.15:
+                raise ValueError("Surface exchange over supercooled water is unsupported")
+            if air.fusion_heat is None:
+                positive(mat.get("latent_heat"), "fusion energy per particle")
     gas = source.get("gas", {})
     if gas.get("enabled"):
         positive(gas.get("energy_per_parcel"), "gas.energy_per_parcel")

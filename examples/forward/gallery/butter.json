@@ -14,7 +14,7 @@
         "melt_temperature": 300,
         "thermal_conductivity": 0.05,
         "specific_heat": 1.0,
-        "latent_heat": 0.0006674805446771459
+        "latent_heat": 0.0006207569065497457
       },
       "initial_temperature": {
         "enabled": true,
@@ -82,7 +82,7 @@
     ],
     "bottom_temperature": {
       "enabled": true,
-      "theta_value": 376.0,
+      "theta_value": 368.0,
       "bottom_world_z": 0.06,
       "offset_grid": 2,
       "bottom_coeff": 4.5,
@@ -107,7 +107,7 @@
       "friction_fluid": 0.075,
       "surface_type": "fric",
       "enable_thermal": true,
-      "temperature": 388.0
+      "temperature": 372.0
     }
   },
   "simulation": {
@@ -115,28 +115,25 @@
     "substep_dyn_dt": 0.0001,
     "sub_frame": 1725
   },
-  "gas": {
-    "enabled": true,
-    "T_air": 295.0,
-    "T_evap": 330.0,
-    "evap_coeff": 21.0,
-    "top_surface_only": false,
-    "water_mass_fraction": 0.16,
-    "water_latent_heat": 1128.0,
-    "energy_per_parcel": 2.4e-05,
-    "buoyancy": 5.6,
-    "drag": 5.0,
-    "initial_speed": 0.043,
-    "turbulence": 0.04,
-    "turbulence_scale": 62.0,
-    "spread": 0.0023,
-    "cool_rate": 2.15,
-    "lifetime": 1.16,
-    "min_excess": 4.0,
-    "domain": [
-      0.015,
-      0.47
-    ],
-    "condensate_extinction": 38.0
+  "moist_air": {
+    "cells": 32,
+    "temperature": 295.0,
+    "relative_humidity": 0.65,
+    "dry_density": 1.2,
+    "mass_transfer": 0.01,
+    "heat_transfer": 8.0,
+    "drag": 0.01,
+    "diffusivity": 2.5e-05,
+    "gravity": 9.81,
+    "water_fraction": 0.16,
+    "activity": 1.0,
+    "area_scale": 1.0,
+    "heat_scale": 2000.0,
+    "fusion_heat": null,
+    "interface": "exterior",
+    "thermal_pic": 0.05,
+    "evaporation": true,
+    "backend": "auto",
+    "horizontal_diffusivity": 0.0
   }
 }

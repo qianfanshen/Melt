@@ -2687,7 +2687,12 @@ class MPM_Heat_Simulator_WARP:
             wp.launch(
                 kernel=getattr(self, "thermal_g2p_kernel", g2p_heat),
                 dim=self.n_particles,
-                inputs=[self.mpm_state, self.mpm_model, dt_heat],
+                inputs=[
+                    self.mpm_state,
+                    self.mpm_model,
+                    dt_heat,
+                    *getattr(self, "thermal_g2p_args", ()),
+                ],
                 device=device,
             )  # x, v, C, F_trial are updated
 
@@ -2702,7 +2707,7 @@ class MPM_Heat_Simulator_WARP:
 
         with self._timer("update phase"):
             wp.launch(
-                kernel=update_phase_with_latent,
+                kernel=getattr(self, "phase_kernel", update_phase_with_latent),
                 dim=self.n_particles,
                 inputs=[self.mpm_state, self.mpm_model, self.rigid_bodies, dt_heat, 273.0],
                 device=device,

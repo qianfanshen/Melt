@@ -1,0 +1,142 @@
+{
+  "objects": [
+    {
+      "type": "from_file",
+      "name": "butter",
+      "path_pos": "data/butter/positions.npy",
+      "path_vol": "data/butter/volumes.npy",
+      "material": {
+        "E": 42000,
+        "nu": 0.28,
+        "material_type": "jelly",
+        "density": 950,
+        "theta": 285.0,
+        "melt_temperature": 300,
+        "thermal_conductivity": 0.05,
+        "specific_heat": 1.0,
+        "latent_heat": 0.0006674805446771459
+      },
+      "initial_temperature": {
+        "enabled": true,
+        "type": "from_file",
+        "path": "data/butter/temperature.npy"
+      },
+      "initial_angular_velocity": [
+        0.0,
+        0.0,
+        0.13
+      ]
+    }
+  ],
+  "mpm_settings": {
+    "n_grid": 172,
+    "grid_lim": 0.48,
+    "device": "cuda:0",
+    "gravity": [
+      0,
+      0,
+      -9.81
+    ],
+    "viscos_coeff": 0.135,
+    "convec_coeff": 4,
+    "fluid_density_corr": 70.0,
+    "prescribed_translation": {
+      "radii": [
+        0.005,
+        0.005
+      ],
+      "frequency": 0.68,
+      "rise_time": 0.3,
+      "yaw_amplitude": 0.048,
+      "yaw_frequency": 0.68,
+      "yaw_drift": 0.0,
+      "rotation_centre": [
+        0.24,
+        0.24
+      ]
+    }
+  },
+  "boundary_conditions": {
+    "particles_beta": 20.0,
+    "air_temperature": {
+      "enabled": true,
+      "theta_value": 292
+    },
+    "colliders": [
+      {
+        "type": "surface",
+        "point": [
+          0.24,
+          0.24,
+          0.042
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "surface_type": "fric",
+        "friction": 0.12,
+        "start_time": 0
+      }
+    ],
+    "bottom_temperature": {
+      "enabled": true,
+      "theta_value": 376.0,
+      "bottom_world_z": 0.06,
+      "offset_grid": 2,
+      "bottom_coeff": 4.5,
+      "start_time": 0
+    },
+    "particle_bed": {
+      "path": "data/butter/height.npy",
+      "spacing": 0.0015,
+      "origin": [
+        0.112,
+        0.112
+      ],
+      "clearance": 0.00048,
+      "drag_rate": 52.0,
+      "drag_depth": 0.0036
+    },
+    "sdf_collider": {
+      "enabled": true,
+      "geo_path": "data/butter/collider",
+      "thickness_scale": 0.15,
+      "friction": 0.11,
+      "friction_fluid": 0.075,
+      "surface_type": "fric",
+      "enable_thermal": true,
+      "temperature": 388.0
+    }
+  },
+  "simulation": {
+    "substep_dt": 0.004,
+    "substep_dyn_dt": 0.0001,
+    "sub_frame": 1725
+  },
+  "gas": {
+    "enabled": true,
+    "T_air": 295.0,
+    "T_evap": 330.0,
+    "evap_coeff": 21.0,
+    "top_surface_only": false,
+    "water_mass_fraction": 0.16,
+    "water_latent_heat": 1128.0,
+    "energy_per_parcel": 2.4e-05,
+    "buoyancy": 5.6,
+    "drag": 5.0,
+    "initial_speed": 0.043,
+    "turbulence": 0.04,
+    "turbulence_scale": 62.0,
+    "spread": 0.0023,
+    "cool_rate": 2.15,
+    "lifetime": 1.16,
+    "min_excess": 4.0,
+    "domain": [
+      0.015,
+      0.47
+    ],
+    "condensate_extinction": 38.0
+  }
+}

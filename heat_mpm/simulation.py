@@ -22,6 +22,8 @@ class Frame:
     gas_positions: np.ndarray | None = None
     gas_temperatures: np.ndarray | None = None
 
+    moist_air: dict | None = None
+
     @property
     def active(self):
         return self.material_ids != 9
@@ -86,9 +88,26 @@ class Simulation:
         self._sun_bc = boundaries.configure_heat(s, self.bc, bottom)
         boundaries.configure_contact(s, self.bc, bottom)
         self.vapor = setup_vapor(self.config, s)
+        self.water = None
+        if "moist_air" in self.config:
+            from .coupling import CoupledWater
+
+            self.water = CoupledWater(self, limit)
 
     def _restore_melt_points(self):
         # Runtime insertion resets the material defaults for all particle ranges.
+        if "moist_air" in self.config:
+            melt = self.solver.mpm_model.m_theta
+            values = melt.numpy().copy()
+            for i, obj in enumerate(self.config["objects"]):
+                values[self._offsets[i] : self._offsets[i + 1]] = obj["material"].get(
+                    "melt_temperature", 273.15
+                )
+            values[self._offsets[-1] :] = self._emitter.get("material", {}).get(
+                "melt_temperature", 273.15
+            )
+            melt.assign(values)
+            return
         ranges = [
             (self._offsets[i], self._offsets[i + 1], obj["material"]["melt_temperature"])
             for i, obj in enumerate(self.config["objects"])
@@ -119,8 +138,15 @@ class Simulation:
             spec, s.mpm_model.dx, time=s.time, period=self.dt * interval, rng=self._emit_rng
         )
         if len(x):
-            s.add_particles_runtime(x, vol, spec["material"], v=v)
-            self._restore_melt_points()
+            if self.water is not None and self.water.cuda:
+                from .cuda_emitter import append_particles
+
+                append_particles(s, x, v, vol, spec["material"])
+            else:
+                s.add_particles_runtime(x, vol, spec["material"], v=v)
+                self._restore_melt_points()
+            if self.water is not None:
+                self.water.register_injection()
 
     @property
     def finished(self):
@@ -143,8 +169,11 @@ class Simulation:
             self.dynamics_dt,
             alpha=self.bc.get("particles_alpha", 0.4),
             beta=self.bc.get("particles_beta", 50.0),
+            boundary=self.water is None or self.water.needs_caps,
             device=self.device,
         )
+        if self.water is not None:
+            self.water.step(self.dt)
         if hasattr(s, "ice_carving"):
             s.ice_carving.update(s, self.dt, self.device)
         if self._air.get("enabled") and self._air.get("augmpm_dirichlet"):
@@ -186,6 +215,7 @@ class Simulation:
             s.mpm_model.material.numpy().copy(),
             None if self.vapor is None else self.vapor.pos.copy(),
             None if self.vapor is None else self.vapor.theta.copy(),
+            None if self.water is None else self.water.snapshot(),
         )
 
     def step(self) -> Frame:

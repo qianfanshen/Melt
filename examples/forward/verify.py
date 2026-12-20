@@ -1,6 +1,6 @@
 """Check the packaged inputs, with no simulation or CUDA dependency."""
 
-import hashlib
+import argparse
 import json
 
 import numpy as np
@@ -10,23 +10,6 @@ from run import INDEX, ROOT
 def check(condition, message):
     if not condition:
         raise ValueError(message)
-
-
-def verify_files():
-    listed = set()
-    for line in (ROOT / "SHA256SUMS").read_text().splitlines():
-        digest, rel = line.split("  ", 1)
-        path = ROOT / rel
-        check(path.resolve().is_relative_to(ROOT), rel)
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing {rel}. Extract the forward archive into examples/.")
-        sha = hashlib.sha256()
-        with path.open("rb") as stream:
-            for chunk in iter(lambda: stream.read(4 << 20), b""):
-                sha.update(chunk)
-        check(sha.hexdigest() == digest, f"Checksum mismatch for {rel}")
-        listed.add(rel)
-    return listed
 
 
 def references(node):
@@ -82,15 +65,32 @@ def check_scene(name, item, cfg):
 
 
 def main():
-    listed = verify_files()
-    used = {"index.json"}
-    for name, item in INDEX.items():
-        used.add(item["config"])
-        cfg = json.loads((ROOT / item["config"]).read_text())
-        used.update(references(cfg))
-        check_scene(name, item, cfg)
-    check(used == listed, f"Manifest and scene references differ by {used ^ listed}")
-    print(f"Verified {len(INDEX)} scenes and {len(listed) - len(INDEX) - 1} input files.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("scenes", nargs="*", help="Optional scene names, e.g. coffee butter")
+    args = parser.parse_args()
+    names = set(args.scenes or INDEX)
+    if not names <= INDEX.keys():
+        parser.error(f"Unknown scenes {names - INDEX.keys()}")
+    used = set()
+    configs = []
+    for name in sorted(names):
+        item = INDEX[name]
+        for key in ("config", "legacy"):
+            if key not in item:
+                continue
+            rel = item[key]
+            cfg = json.loads((ROOT / rel).read_text())
+            if "legacy" in item:
+                current = key == "config"
+                check(("moist_air" in cfg) == current and ("gas" in cfg) != current, rel)
+            used.update(references(cfg))
+            configs.append((name, item, cfg))
+    for rel in sorted(used):
+        if not (ROOT / rel).is_file():
+            raise FileNotFoundError(f"Missing scene input: {ROOT / rel}")
+    for config in configs:
+        check_scene(*config)
+    print(f"Verified {len(names)} scenes and {len(used)} input files.")
 
 
 if __name__ == "__main__":

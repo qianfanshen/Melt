@@ -1,0 +1,8 @@
+{
+  "extinction": 175.0,
+  "spread": true,
+  "spread_gain": 3.8,
+  "horizontal_sigma": 0.145,
+  "height_sigma": 0.093,
+  "spread_fraction": 0.61
+}

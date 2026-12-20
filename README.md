@@ -24,7 +24,8 @@ We present a unified framework for reconstructing and simulating thermo-mechanic
 
 This repository contains **HeatMPM**, the simulator behind MELT. It couples 3D material point dynamics with grid heat transfer, latent heat and solid–liquid phase change. It includes:
 
-- the forward thermo-mechanical simulator and optional scene effects (radiation, sunlight, environment maps, vapour, pouring),
+- the forward thermo-mechanical simulator and optional scene effects (radiation, sunlight, environment maps, vapour, pouring; see [EXTENSIONS.md](EXTENSIONS.md)),
+- two-way moist-air coupling with evaporation, condensation, sensible heat and momentum exchange on CPU or CUDA ([MODEL.md](MODEL.md)),
 - the mask-supervised inverse pipeline used for physical parameter estimation ([INVERSE.md](INVERSE.md)),
 - the real-world **kitty** ice-cream capture from the paper as a ready-to-run inverse example ([examples/kitty](examples/kitty)).
 
@@ -46,15 +47,17 @@ For development, use `python -m pip install -e '.[extras,preview,test]'`. The ex
 
 ### Forward examples from the paper
 
-The 16 forward scenes (gallery, heating, lighting and material studies) need about 660 MB of inputs hosted on Hugging Face:
+The 16 forward scenes (gallery, heating, lighting and material studies) need about 660 MB of inputs hosted on Hugging Face. Run from the source root with a CUDA build of PyTorch:
 
 ```bash
 hf download qianfanshen/Melt --repo-type dataset --local-dir examples --include "forward/*"
+python -m pip install -e '.[extras,moisture]'
 python examples/forward/verify.py
-python examples/forward/run.py candle --frames 2 --out output/candle
+python examples/forward/run.py coffee --frames 2
+python examples/forward/run.py butter --frames 2
 ```
 
-See [examples/forward/README.md](examples/forward/README.md) for the scene list.
+**Coffee** and **Butter** use two-way moist-air coupling by default (see [MODEL.md](MODEL.md)). Use `--no-evaporation` to disable water exchange and its latent heat, or `--legacy` to load the original scene settings. See [examples/forward/README.md](examples/forward/README.md) for the full scene list and output formats.
 
 ### Inverse: reproduce the kitty result
 
@@ -123,7 +126,7 @@ Choose the dynamics step for your material stiffness, grid spacing and velocity.
 
 ## Scene effects
 
-See [the extension guide](EXTENSIONS.md) for pouring, motion, ice constraints, fog contact, vapour and lighting. Parameter estimation from video masks is described in [INVERSE.md](INVERSE.md). The package excludes 3D reconstruction, asset downloaders and production renderers. The main Warp kernels are compiled for forward execution with limited loop unrolling.
+See [the moist-air model](MODEL.md) for two-way melting, evaporation, condensation and gas transport, [the extension guide](EXTENSIONS.md) for pouring, motion, ice constraints, fog contact, vapour and lighting, and [INVERSE.md](INVERSE.md) for parameter estimation from video masks. The package excludes 3D reconstruction, asset downloaders and production renderers. The main Warp kernels are compiled for forward execution with limited loop unrolling.
 
 ## Command line and output
 

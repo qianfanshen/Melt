@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "heatmpm"
-version = "0.1.0.dev0"
+version = "0.1.0.dev5"
 description = "Particle simulation with coupled heat transfer and solid-liquid phase change"
 requires-python = ">=3.10"
 readme = "README.md"
@@ -12,6 +12,7 @@ license = {file = "LICENSE"}
 dependencies = ["numpy>=1.23", "torch>=2.0", "warp-lang==1.9.1"]
 
 [project.optional-dependencies]
+moisture = ["scipy"]
 extras = ["scipy", "scikit-learn", "imageio", "h5py"]
 preview = ["matplotlib", "glfw", "PyOpenGL", "Pillow"]
 inverse = ["cma>=3.2", "Pillow"]
