@@ -8,6 +8,7 @@ version = "0.1.0.dev0"
 description = "Particle simulation with coupled heat transfer and solid-liquid phase change"
 requires-python = ">=3.10"
 readme = "README.md"
+license = {file = "LICENSE"}
 dependencies = ["numpy>=1.23", "torch>=2.0", "warp-lang==1.9.1"]
 
 [project.optional-dependencies]

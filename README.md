@@ -12,6 +12,7 @@ University of Illinois Urbana-Champaign
 [![Project Page](https://img.shields.io/badge/Project-Page-blue.svg)](https://qianfanshen.github.io/Melt/)
 [![Hugging Face](https://img.shields.io/badge/Hugging%20Face-Dataset-FFD21E.svg?logo=huggingface&logoColor=FFD21E)](https://huggingface.co/datasets/qianfanshen/Melt)
 [![Citation](https://img.shields.io/badge/Citation-BibTeX-green.svg)](#citation)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 </div>
 
@@ -150,6 +151,10 @@ The tests include a small reference trajectory, melting, insertion, vapour, fini
 ## Acknowledgments
 
 The Warp-based MPM solver in HeatMPM is adapted from [PhysGaussian](https://github.com/XPandora/PhysGaussian) (`mpm_solver_warp`) and built on [NVIDIA Warp](https://github.com/NVIDIA/warp). We thank the authors for making their code publicly available.
+
+## License
+
+This codebase is released under the [Apache License 2.0](LICENSE). Third-party scene assets referenced by the forward examples retain their original licenses (see [examples/forward/CREDITS.md](examples/forward/CREDITS.md)).
 
 ## Citation
 
